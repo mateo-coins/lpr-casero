@@ -1,0 +1,31 @@
+# Plan de Proyecto LPR (License Plate Recognition)
+
+- [x] **Fase 1: Configuración de Hardware y Entorno**
+  - [ ] Preparar la Raspberry Pi (4 o 5) con el sistema operativo (Raspberry Pi OS / Ubuntu).
+  - [x] Instalar dependencias base (`Python`, `OpenCV`, `Node.js`).
+  - [x] Configurar la captura básica de la cámara (script de prueba para guardar fotos).
+- [x] **Fase 2: Recolección de Datos**
+  - [x] Capturar un banco de imágenes real desde el parqueadero (distintas horas, luz, ángulos).
+  - [x] Etiquetar las imágenes marcando la caja (bounding box) de las placas.
+- [x] **Fase 3: Entrenamiento del Modelo Base (YOLO)**
+  - [x] Configurar un entorno de entrenamiento (Google Colab) → Notebook `entrenar_yolo_colab.ipynb` listo.
+  - [x] Entrenar un modelo YOLO (ej. YOLOv8 Nano o YOLOv11n) con 1100 imágenes iniciales.
+  - [x] Exportar el modelo entrenado a un formato ligero para la Raspberry Pi (`ONNX` o `TFLite`).
+  - [x] Crear script para auto-etiquetado masivo (`auto_etiquetar.py`) y escalar el dataset.
+  - [x] Organizar dataset en formato YOLO (`preparar_dataset_yolo.py`).
+  - [x] Comprimir dataset para entrenamiento en Colab (`dataset_6k_yolo.zip`).
+- [/] **Fase 4: Procesamiento de Imágenes y OCR**
+  - [x] Escribir script en Python para recortar la región de la placa de la imagen original (`detectar_placa.py`).
+  - [ ] Aplicar filtros de visión artificial para aclarar la imagen (escala de grises, binarización).
+  - [ ] Integrar el motor OCR (EasyOCR, Tesseract o un segundo modelo YOLO de caracteres).
+- [ ] **Fase 5: Lógica de Consenso y Normalización**
+  - [ ] Crear el buffer en memoria que tome rachas de 5-10 detecciones del mismo carro.
+  - [ ] Programar la lógica que decida el resultado final (moda / votación, buscar el texto más repetido).
+- [ ] **Fase 6: Integración Web (Full Stack)**
+  - [ ] Crear API Backend que reciba la telemetría ligera: **Texto de placa + recortes miniatura**.
+  - [ ] Conectar una Base de Datos ligera (SQLite o MongoDB).
+  - [ ] Diseñar el Frontend en JS o React para mostrar el dashboard del parqueadero.
+  - [ ] **Añadir Vista de Configuración en el Front-End** que permita redimensionar "La Zona Caliente (ROI)" visualmente arrastrando un recuadro.
+- [ ] **Fase 7: Pruebas y Optimización**
+  - [ ] Instalar y probar el sistema final en sitio.
+  - [ ] Medir tiempos de latencia y ajustar los FPS de lectura para no saturar la Raspberry.
